@@ -35,7 +35,9 @@ jobs:
             echo "Release $tag already exists. Increment the app version to publish a new release."
             exit 1
           fi
-          shasum -a 256 outputs/Overbright-universal.zip > outputs/SHA256SUMS.txt
+          # From inside the folder, so the file lists the bare name: a user
+          # checks it next to the zip with `shasum -a 256 -c SHA256SUMS.txt`.
+          (cd outputs && shasum -a 256 Overbright-universal.zip > SHA256SUMS.txt)
           gh release create "$tag" \
             outputs/Overbright-universal.zip outputs/SHA256SUMS.txt \
             --target "$GITHUB_SHA" \
